@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaitraa Premium — Luxury & Traditional Attars</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#b8924a;--muted:#bdb5a4;--bg:#0b0b0b;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--muted);}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--gold);}
+.container{max-width:1200px;margin:20px auto;padding:0 15px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;}
+.card{background:#111;border:1px solid rgba(184,146,74,0.3);border-radius:12px;padding:14px;text-align:center;transition:0.3s, transform 0.3s ease, box-shadow 0.3s ease;cursor:pointer;position:relative;}
+.card:hover{transform:translateY(-7px);box-shadow:0 12px 25px rgba(184,146,74,0.6);}
+.bottle{height:80px;width:60px;margin:0 auto 10px;border:2px solid var(--gold);background:url('4.png') center/cover no-repeat;border-radius:8px;transition:0.3s;}
+.card:hover .bottle{transform:scale(1.05);}
+h3{font-size:14px;margin-top:6px;color:#fff;transition:0.3s;}
+header{text-align:center;padding:20px;border-bottom:1px solid rgba(255,255,255,0.1);}
+header p{color:var(--muted);margin-top:4px;}
+/* Floating buttons */
+.float-btn{position:fixed;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(0,0,0,0.3);z-index:999;cursor:pointer;transition:0.3s;}
+.float-btn:hover{transform:scale(1.1);box-shadow:0 0 22px rgba(184,146,74,0.7);}
+.wa{background:#25D366;bottom:20px;right:20px;}
+.wa img{width:28px;height:28px;}
+.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);bottom:20px;right:90px;}
+.ig img{width:28px;height:28px;}
+/* Modal styles */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.modal-content{background:#111;border:1px solid rgba(184,146,74,0.3);border-radius:12px;padding:20px;max-width:400px;width:100%;position:relative;}
+.modal-content h3{color:var(--gold);margin-bottom:10px;}
+.modal-content p{color:var(--muted);font-size:14px;margin-bottom:6px;}
+.close-btn{position:absolute;top:10px;right:10px;color:var(--gold);cursor:pointer;font-size:18px;}
+@media(max-width:600px){.cards{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CHAITRAA PREMIUM</h1>
+<p>LUXURY • TRADITIONAL ATTARS</p>
+</header>
+
+<div class="container">
+<h2>Luxury Attars</h2>
+<div class="cards" id="luxury-cards">
+  <div class="card" data-name="AJMAL BLUE" data-detail="Flower: Jasmine & Rose. Fragrance: Sweet floral, fresh & calming."><div class="bottle"></div><h3>AJMAL BLUE</h3></div>
+  <div class="card" data-name="AMBER OUD" data-detail="Flower: Amber & Oud wood. Fragrance: Deep, woody, long-lasting aroma."><div class="bottle"></div><h3>AMBER OUD</h3></div>
+  <div class="card" data-name="ARMANI AQUA DI GIO" data-detail="Flower: Marine & Citrus blend. Fragrance: Fresh, aquatic, energizing."><div class="bottle"></div><h3>ARMANI AQUA DI GIO</h3></div>
+  <div class="card" data-name="ARMANI STRONG" data-detail="Flower: Citrus & Jasmine. Fragrance: Bold, fresh & masculine."><div class="bottle"></div><h3>ARMANI STRONG</h3></div>
+  <div class="card" data-name="BLACK MUSK" data-detail="Flower: Musk & Sandalwood. Fragrance: Dark, sensual, long-lasting."><div class="bottle"></div><h3>BLACK MUSK</h3></div>
+  <div class="card" data-name="BLACK OUD" data-detail="Flower: Oud wood. Fragrance: Deep, smoky, luxurious."><div class="bottle"></div><h3>BLACK OUD</h3></div>
+  <div class="card" data-name="BLUE DE CHANEL" data-detail="Flower: Citrus & Woods. Fragrance: Fresh, elegant, modern."><div class="bottle"></div><h3>BLUE DE CHANEL</h3></div>
+  <div class="card" data-name="CAROLINA HARERRA GOOD GIRL" data-detail="Flower: Jasmine & Tuberose. Fragrance: Sweet, bold, seductive."><div class="bottle"></div><h3>CAROLINA HARERRA GOOD GIRL</h3></div>
+  <div class="card" data-name="CAROLINA HARERRA 212 MEN" data-detail="Flower: Spices & Citrus. Fragrance: Fresh, modern, masculine."><div class="bottle"></div><h3>CAROLINA HARERRA 212 MEN</h3></div>
+  <div class="card" data-name="CHANEL NO 5" data-detail="Flower: Rose, Jasmine. Fragrance: Classic floral, elegant & timeless."><div class="bottle"></div><h3>CHANEL NO 5</h3></div>
+  <div class="card" data-name="CHOCOLATE MUSK" data-detail="Flower: Cocoa & Musk. Fragrance: Sweet, warm, cozy."><div class="bottle"></div><h3>CHOCOLATE MUSK</h3></div>
+  <div class="card" data-name="DAVID OFF COOL WATER" data-detail="Flower: Marine & Mint. Fragrance: Fresh, aquatic, invigorating."><div class="bottle"></div><h3>DAVID OFF COOL WATER</h3></div>
+  <div class="card" data-name="DEHNAL OUD" data-detail="Flower: Oud. Fragrance: Strong, woody, luxurious."><div class="bottle"></div><h3>DEHNAL OUD</h3></div>
+  <div class="card" data-name="DENIM" data-detail="Flower: Fresh Citrus & Lavender. Fragrance: Casual, fresh, sporty."><div class="bottle"></div><h3>DENIM</h3></div>
+  <div class="card" data-name="DOVE" data-detail="Flower: White Rose & Musk. Fragrance: Soft, fresh, delicate."><div class="bottle"></div><h3>DOVE</h3></div>
+  <div class="card" data-name="FRENCH VANILLA" data-detail="Flower: Vanilla & Jasmine. Fragrance: Sweet, warm, comforting."><div class="bottle"></div><h3>FRENCH VANILLA</h3></div>
+  <div class="card" data-name="GUCCI FLORA" data-detail="Flower: Peony & Rose. Fragrance: Elegant floral, fresh & modern."><div class="bottle"></div><h3>GUCCI FLORA</h3></div>
+  <div class="card" data-name="GUCCI GUILTY" data-detail="Flower: Jasmine & Citrus. Fragrance: Bold, sophisticated, seductive."><div class="bottle"></div><h3>GUCCI GUILTY</h3></div>
+  <div class="card" data-name="HAYYATI" data-detail="Flower: Rose & Amber. Fragrance: Exotic, floral, sensual."><div class="bottle"></div><h3>HAYYATI</h3></div>
+  <div class="card" data-name="ICE N COOL" data-detail="Flower: Mint & Citrus. Fragrance: Fresh, cooling, invigorating."><div class="bottle"></div><h3>ICE N COOL</h3></div>
+  <div class="card" data-name="JANNAT UL FIRDOS" data-detail="Flower: Jasmine & Sandalwood. Fragrance: Heavenly floral, serene."><div class="bottle"></div><h3>JANNAT UL FIRDOS</h3></div>
+  <div class="card" data-name="JASMINE" data-detail="Flower: Jasmine. Fragrance: Sweet, delicate, pure floral scent."><div class="bottle"></div><h3>JASMINE</h3></div>
+  <div class="card" data-name="KESAR CHANDAN" data-detail="Flower: Saffron & Sandalwood. Fragrance: Warm, spicy, traditional."><div class="bottle"></div><h3>KESAR CHANDAN</h3></div>
+  <div class="card" data-name="MADINA" data-detail="Flower: Oud & Rose. Fragrance: Deep, elegant, classic."><div class="bottle"></div><h3>MADINA</h3></div>
+  <div class="card" data-name="MITTI" data-detail="Flower: Earthy Clay. Fragrance: Rain-soaked soil, nostalgic aroma."><div class="bottle"></div><h3>MITTI</h3></div>
+  <div class="card" data-name="MOGRA" data-detail="Flower: Mogra (Jasmine). Fragrance: Sweet, rich, romantic."><div class="bottle"></div><h3>MOGRA</h3></div>
+  <div class="card" data-name="MUSK AMBER" data-detail="Flower: Musk & Amber. Fragrance: Warm, long-lasting, sensual."><div class="bottle"></div><h3>MUSK AMBER</h3></div>
+  <div class="card" data-name="OUD ADEEM" data-detail="Flower: Oud. Fragrance: Strong, woody, luxurious."><div class="bottle"></div><h3>OUD ADEEM</h3></div>
+  <div class="card" data-name="OUD AL" data-detail="Flower: Oud wood. Fragrance: Deep, dark, sophisticated."><div class="bottle"></div><h3>OUD AL</h3></div>
+  <div class="card" data-name="OUD LIGHT" data-detail="Flower: Oud. Fragrance: Light, woody, elegant."><div class="bottle"></div><h3>OUD LIGHT</h3></div>
+  <div class="card" data-name="OUD VELVET" data-detail="Flower: Oud & Vanilla. Fragrance: Smooth, luxurious, soft."><div class="bottle"></div><h3>OUD VELVET</h3></div>
+  <div class="card" data-name="ROSE MUSK" data-detail="Flower: Rose & Musk. Fragrance: Romantic, soft, floral."><div class="bottle"></div><h3>ROSE MUSK</h3></div>
+  <div class="card" data-name="ROSE OUDHI" data-detail="Flower: Rose & Oud. Fragrance: Elegant, woody floral."><div class="bottle"></div><h3>ROSE OUDHI</h3></div>
+  <div class="card" data-name="SHANAYA" data-detail="Flower: Jasmine & Musk. Fragrance: Sweet, warm, feminine."><div class="bottle"></div><h3>SHANAYA</h3></div>
+  <div class="card" data-name="TOMFORD OUD WOOD" data-detail="Flower: Oud wood. Fragrance: Bold, luxurious, woody."><div class="bottle"></div><h3>TOMFORD OUD WOOD</h3></div>
+  <div class="card" data-name="TOMFORD TABACCO VANILLA" data-detail="Flower: Tobacco & Vanilla. Fragrance: Warm, sweet, sophisticated."><div class="bottle"></div><h3>TOMFORD TABACCO VANILLA</h3></div>
+  <div class="card" data-name="VICTORIA SECRET BOMBSHEL" data-detail="Flower: Jasmine & Peony. Fragrance: Sweet, playful, floral."><div class="bottle"></div><h3>VICTORIA SECRET BOMBSHEL</h3></div>
+  <div class="card" data-name="WHITE MUSK" data-detail="Flower: Musk. Fragrance: Clean, soft, long-lasting."><div class="bottle"></div><h3>WHITE MUSK</h3></div>
+</div>
+
+<h2 style="margin-top:40px">Traditional Attars</h2>
+<div class="cards" id="traditional-cards">
+  <div class="card" data-name="AGARWOOD ATTAR" data-detail="Flower: Agarwood. Fragrance: Woody, earthy, natural aroma."><div class="bottle"></div><h3>AGARWOOD ATTAR</h3></div>
+  <div class="card" data-name="AMBER ATTAR" data-detail="Flower: Amber. Fragrance: Warm, soft, sweet scent."><div class="bottle"></div><h3>AMBER ATTAR</h3></div>
+  <div class="card" data-name="AMBER OUD ATTAR" data-detail="Flower: Oud & Amber. Fragrance: Strong, deep, luxurious."><div class="bottle"></div><h3>AMBER OUD ATTAR</h3></div>
+  <div class="card" data-name="AMBERGRISS ATTAR" data-detail="Flower: Ambergris. Fragrance: Rich, marine, long-lasting."><div class="bottle"></div><h3>AMBERGRISS ATTAR</h3></div>
+  <div class="card" data-name="BLACK MUSK ATTAR" data-detail="Flower: Musk. Fragrance: Dark, sensual, elegant."><div class="bottle"></div><h3>BLACK MUSK ATTAR</h3></div>
+  <div class="card" data-name="BLUE LOTUS ATTAR" data-detail="Flower: Blue Lotus. Fragrance: Fresh, delicate, aquatic floral."><div class="bottle"></div><h3>BLUE LOTUS ATTAR</h3></div>
+  <div class="card" data-name="CARDMOM ATTAR" data-detail="Flower: Cardamom. Fragrance: Spicy, aromatic, warm."><div class="bottle"></div><h3>CARDMOM ATTAR</h3></div>
+  <div class="card" data-name="CHAMELI ATTAR" data-detail="Flower: Jasmine. Fragrance: Sweet, romantic floral."><div class="bottle"></div><h3>CHAMELI ATTAR</h3></div>
+  <div class="card" data-name="CHOYA NAKH" data-detail="Flower: Natural blend. Fragrance: Fresh, herbal aroma."><div class="bottle"></div><h3>CHOYA NAKH</h3></div>
+  <div class="card" data-name="DEHNAL OUD" data-detail="Flower: Oud. Fragrance: Rich, woody, classic."><div class="bottle"></div><h3>DEHNAL OUD</h3></div>
+  <div class="card" data-name="GENDA" data-detail="Flower: Marigold. Fragrance: Warm, cheerful, floral."><div class="bottle"></div><h3>GENDA</h3></div>
+  <div class="card" data-name="GULAB" data-detail="Flower: Rose. Fragrance: Sweet, romantic, floral."><div class="bottle"></div><h3>GULAB</h3></div>
+  <div class="card" data-name="HARSRINGAR" data-detail="Flower: Harsringar. Fragrance: Fresh, soft floral."><div class="bottle"></div><h3>HARSRINGAR</h3></div>
+  <div class="card" data-name="HINA" data-detail="Flower: Henna. Fragrance: Earthy, traditional."><div class="bottle"></div><h3>HINA</h3></div>
+  <div class="card" data-name="HINA MUSKY" data-detail="Flower: Henna & Musk. Fragrance: Soft, earthy floral."><div class="bottle"></div><h3>HINA MUSKY</h3></div>
+  <div class="card" data-name="HINA OUDHI" data-detail="Flower: Henna & Oud. Fragrance: Rich, woody floral."><div class="bottle"></div><h3>HINA OUDHI</h3></div>
+  <div class="card" data-name="HINA JAFRANI" data-detail="Flower: Henna & Jasmine. Fragrance: Warm, soft, floral."><div class="bottle"></div><h3>HINA JAFRANI</h3></div>
+  <div class="card" data-name="JANNAT UL FIRDUS" data-detail="Flower: Jasmine & Sandalwood. Fragrance: Heavenly floral, serene."><div class="bottle"></div><h3>JANNAT UL FIRDUS</h3></div>
+  <div class="card" data-name="JUHI" data-detail="Flower: Juhi Jasmine. Fragrance: Sweet, delicate, floral."><div class="bottle"></div><h3>JUHI</h3></div>
+  <div class="card" data-name="KADAM" data-detail="Flower: Kadam. Fragrance: Fresh, subtle floral."><div class="bottle"></div><h3>KADAM</h3></div>
+  <div class="card" data-name="KASTURI" data-detail="Flower: Musk. Fragrance: Deep, earthy, sensual."><div class="bottle"></div><h3>KASTURI</h3></div>
+  <div class="card" data-name="KESAR" data-detail="Flower: Saffron. Fragrance: Spicy, warm, exotic."><div class="bottle"></div><h3>KESAR</h3></div>
+  <div class="card" data-name="KESAR CHANDAN" data-detail="Flower: Saffron & Sandalwood. Fragrance: Warm, spicy, traditional."><div class="bottle"></div><h3>KESAR CHANDAN</h3></div>
+  <div class="card" data-name="KEWRA" data-detail="Flower: Kewra. Fragrance: Fresh, sweet, floral."><div class="bottle"></div><h3>KEWRA</h3></div>
+  <div class="card" data-name="KHUS" data-detail="Flower: Vetiver. Fragrance: Earthy, woody, cooling."><div class="bottle"></div><h3>KHUS</h3></div>
+  <div class="card" data-name="LILLY" data-detail="Flower: Lily. Fragrance: Fresh, sweet floral."><div class="bottle"></div><h3>LILLY</h3></div>
+  <div class="card" data-name="LOBAN" data-detail="Flower: Frankincense. Fragrance: Warm, resinous, traditional."><div class="bottle"></div><h3>LOBAN</h3></div>
+  <div class="card" data-name="MEHNDI" data-detail="Flower: Henna. Fragrance: Earthy, green, traditional."><div class="bottle"></div><h3>MEHNDI</h3></div>
+  <div class="card" data-name="MITTI" data-detail="Flower: Earthy Clay. Fragrance: Rain-soaked soil, nostalgic aroma."><div class="bottle"></div><h3>MITTI</h3></div>
+  <div class="card" data-name="MOGRA (BELA)" data-detail="Flower: Mogra (Jasmine). Fragrance: Sweet, rich, romantic."><div class="bottle"></div><h3>MOGRA (BELA)</h3></div>
+  <div class="card" data-name="NAG CHAMPA" data-detail="Flower: Champa & Nag. Fragrance: Sweet, calming, traditional."><div class="bottle"></div><h3>NAG CHAMPA</h3></div>
+  <div class="card" data-name="NARGIS" data-detail="Flower: Nargis Jasmine. Fragrance: Sweet, soft, delicate."><div class="bottle"></div><h3>NARGIS</h3></div>
+  <div class="card" data-name="PINK LOTUS" data-detail="Flower: Lotus. Fragrance: Fresh, aquatic, floral."><div class="bottle"></div><h3>PINK LOTUS</h3></div>
+  <div class="card" data-name="RAJNIGANDHA" data-detail="Flower: Tuberose. Fragrance: Sweet, rich, romantic."><div class="bottle"></div><h3>RAJNIGANDHA</h3></div>
+  <div class="card" data-name="RATRANI" data-detail="Flower: Night-blooming Jasmine. Fragrance: Intense, floral, soothing."><div class="bottle"></div><h3>RATRANI</h3></div>
+  <div class="card" data-name="WHITE MUSK" data-detail="Flower: Musk. Fragrance: Soft, clean, long-lasting."><div class="bottle"></div><h3>WHITE MUSK</h3></div>
+  <div class="card" data-name="WHITE OUD" data-detail="Flower: Oud. Fragrance: Elegant, woody, long-lasting."><div class="bottle"></div><h3>WHITE OUD</h3></div>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="attarModal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <h3 id="modalName">Attar Name</h3>
+    <p id="modalDetail">Attar Details</p>
+  </div>
+</div>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/9588945542" class="float-btn wa"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+<a href="https://www.instagram.com/chaitraa.19?igsh=MTZ6bDNhN2lpZGpjdQ==" class="float-btn ig"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram"></a>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const modal = document.getElementById('attarModal');
+const modalName = document.getElementById('modalName');
+const modalDetail = document.getElementById('modalDetail');
+const closeBtn = document.getElementById('closeModal');
+
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    modalName.textContent = card.getAttribute('data-name');
+    modalDetail.textContent = card.getAttribute('data-detail'); 
+    modal.style.display = 'flex';
+  });
+});
+
+closeBtn.addEventListener('click',()=>{ modal.style.display='none'; });
+window.addEventListener('click',e=>{ if(e.target==modal) modal.style.display='none'; });
+</script>
+
+</body>
+</html>
